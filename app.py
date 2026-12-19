@@ -196,9 +196,11 @@ def main():
     st.set_page_config(page_title="Инженерный калькулятор", page_icon="🧮")
     database.create_tables()
     st.title("Инженерный калькулятор")
+    # Место под сообщение есть всегда, иначе при его исчезновении вкладки сбрасываются
+    message_area = st.empty()
     if "message" in st.session_state:
         ok, text = st.session_state.pop("message")
-        (st.success if ok else st.error)(text)
+        (message_area.success if ok else message_area.error)(text)
 
     categories = database.list_categories()
     calc, records_view, add_view, stats = st.tabs(["Калькулятор", "Записи", "Добавить", "Статистика"])
